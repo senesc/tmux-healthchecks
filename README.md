@@ -2,8 +2,9 @@
 Monitor your [Healthchecks](https://healthchecks.io) project from within tmux!
 
 ## Features
-- Responses are cached to make fewer requests
-- 
+- Status bar integration for at-a-glance information
+- Details page reports the extended status of all your Healthchecks
+- Responses are cached to make the UI snappier and to avoid unnecessary requests
 
 ## Installing
 
@@ -35,10 +36,9 @@ There are three possible statuses to determine icons, text, styles etc.:
 - **Unknown**: when the network is not reachable, the API key is missing or any error occurs.
 
 <h4><code>@healthchecks_endpoint</code></h4>
-If you self-host Healthchecks, set this to the base URL of your instance (the same address you open in the browser, without `/api/...`). Default value is `https://healthchecks.io`.
-```
-set -g @healthchecks_endpoint "https://hc.example.com"
-```
+If you self-host Healthchecks, set this to the base URL of your instance (the same address you open in the browser, without <code>/api/...</code>). Default value is <code>https://healthchecks.io</code>.
+
+<pre><code>set -g @healthchecks_endpoint "https://hc.example.com"</code></pre>
 
 ### Status bar variables
 <h4><code>#{healthchecks_down_count}</code></h4>
@@ -66,7 +66,7 @@ set -ag status-right "#{healthchecks_icon_style}#{healthchecks_status_icon} #{he
 ```
 
 ### Keybindings
-- `prefix + H` to show the list of all checks along with their statuses. Can be changed by setting `@healthchecks_list_key`
+- `prefix + H` to show the list of all checks along with their statuses (up, grace, down, paused, new, or unknown for anything else). Down checks show how long they have been down, up and grace checks when they last pinged. Can be changed by setting `@healthchecks_list_key`.
 - `prefix + Alt-h` to force the refresh (see Cache). Key can be changed by setting `@healthchecks_refresh_key`
 
 ### Cache
@@ -97,7 +97,6 @@ By default, it is saved as `tmux-healthchecks-xxxxxx` in `$XDG_RUNTIME_DIR` if s
 
 - add a bell/message whenever anything goes down
 - add some kind of persistence: get notified about what went wrong while you were away
-- make a catppuccin/etc. plugin compat script
 - add a xdg-open healthchecks.io keybind
-- how can one disable keybinds?
+- better keybindings documentation
 - add screenshots
