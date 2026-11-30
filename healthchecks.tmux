@@ -42,5 +42,12 @@ main() {
 	interpolate_tmux_option "status-left"
 	tmux bind-key -N "Force refresh Healthchecks status" "$(get_tmux_option "@healthchecks_refresh_key" "M-h")" "run-shell $CURRENT_DIR/scripts/healthchecks_refresh.sh"
 	tmux bind-key -N "Show Healthchecks status" "$(get_tmux_option "@healthchecks_list_key" "H")" "run-shell $CURRENT_DIR/scripts/healthchecks_list.sh"
+	# the cache path is set even without an API key: the status then shows "unknown"
+	local api_key="$(get_tmux_option "@healthchecks_api_key")"
+	local hash="$(echo "$api_key" | md5sum)"
+	# per-user runtime dir on Linux, per-user temp dir on macOS, /tmp otherwise
+	local cachedir="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}"
+	local cachefile="$(get_tmux_option "@healthchecks_cache_file" "${cachedir%/}/tmux-healthchecks-${hash:0:6}")"
+	set_tmux_option "@healthchecks_cache_file" "$cachefile"
 }
 main
